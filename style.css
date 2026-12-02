@@ -3005,3 +3005,87 @@ html {
   }
 }
 /* ===== END LUNA SMOOTH MOVEMENT ===== */
+
+/* ===== DEVA MUSIC PLAYLIST ===== */
+.music-section {
+  width: min( calc(100% - 40px), 1416px );
+  margin: 65px auto 80px;
+  padding: clamp(24px, 4vw, 50px);
+  border: 1px solid rgba(140, 233, 223, .15);
+  border-radius: 30px;
+  background: rgba(10, 16, 32, .88);
+  box-shadow: 0 15px 50px rgba(0, 0, 0, .22);
+  position: relative;
+  z-index: 1;
+}
+
+.music-container {
+  width: 100%;
+}
+
+.music-eyebrow {
+  display: inline-block;
+  color: #8ce9df;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 25px;
+}
+
+.music-section h2 {
+  margin: 0 0 24px;
+  font-size: clamp(38px, 6vw, 66px);
+  line-height: 1.1;
+  color: #f1f5ff;
+  letter-spacing: -2px;
+}
+
+.music-section h2 span {
+  color: #67b7ff;
+}
+
+.music-description {
+  max-width: 620px;
+  color: #aab7ca;
+  font-size: 17px;
+  line-height: 1.8;
+  margin-bottom: 35px;
+}
+
+.music-player {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #181818;
+  min-height: 352px;
+}
+
+.music-player iframe {
+  display: block;
+  width: 100%;
+  min-height: 352px;
+  border: 0;
+  border-radius: 18px;
+}
+
+@media (max-width: 600px) {
+  .music-section {
+    width: calc(100% - 28px);
+    margin: 45px auto 55px;
+    padding: 23px 16px;
+    border-radius: 22px;
+  }
+
+  .music-section h2 {
+    font-size: 40px;
+  }
+
+  .music-description {
+    font-size: 14px;
+  }
+
+  .music-player iframe {
+    min-height: 420px;
+  }
+}
+/* ===== END DEVA MUSIC PLAYLIST ===== */

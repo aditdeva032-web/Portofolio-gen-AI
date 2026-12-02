@@ -519,7 +519,7 @@ if (yearElement) yearElement.textContent = new Date().getFullYear();
 
 
 /* =====================================
-   DEVA LUNA NAVIGATION - SMOOTH MOTION
+   DEVA LUNA NAVIGATION - CLICK SMOOTH
 ===================================== */
 (() => {
   function startLunaNavigation() {
@@ -539,7 +539,6 @@ if (yearElement) yearElement.textContent = new Date().getFullYear();
     const luna = document.createElement("div");
     luna.id = "luna-nav-character";
     luna.setAttribute("aria-hidden", "true");
-
     luna.innerHTML = `
       <div class="luna-nav-motion">
         <div class="luna-nav-face">
@@ -555,12 +554,13 @@ if (yearElement) yearElement.textContent = new Date().getFullYear();
     const motion = luna.querySelector(".luna-nav-motion");
     let activeLink = null;
     let scrollFrame = 0;
-    let popFrame = 0;
+    let navigating = false;
+    let navigationTimer;
 
     function moveLuna() {
-      const activeRect = activeLink?.getBoundingClientRect();
-      const target = activeRect?.width > 0 ? activeLink : menuBtn;
-      const rect = target.getBoundingClientRect();
+      const rect = (activeLink || menuBtn).getBoundingClientRect();
+
+      if (rect.width <= 0) return;
 
       const x = rect.left + rect.width / 2 - 29;
       const y = Math.max(2, rect.top - 27);
@@ -570,12 +570,9 @@ if (yearElement) yearElement.textContent = new Date().getFullYear();
     }
 
     function playArrival() {
-      cancelAnimationFrame(popFrame);
       motion.classList.remove("luna-nav-pop");
-
-      popFrame = requestAnimationFrame(() => {
-        motion.classList.add("luna-nav-pop");
-      });
+      void motion.offsetWidth;
+      motion.classList.add("luna-nav-pop");
     }
 
     function setActive(id) {
@@ -583,9 +580,8 @@ if (yearElement) yearElement.textContent = new Date().getFullYear();
         link => link.getAttribute("href") === "#" + id
       );
 
-      if (!nextLink) return;
-
-      if (activeLink === nextLink) {
+      if (!nextLink || activeLink === nextLink) {
+        moveLuna();
         return;
       }
 
@@ -607,11 +603,13 @@ if (yearElement) yearElement.textContent = new Date().getFullYear();
     }
 
     function syncActiveSection() {
-      const activationLine = window.innerHeight * 0.38;
+      if (navigating) return;
+
+      const line = window.innerHeight * 0.38;
       let current = sections[0];
 
       for (const section of sections) {
-        if (section.getBoundingClientRect().top <= activationLine) {
+        if (section.getBoundingClientRect().top <= line) {
           current = section;
         } else {
           break;
@@ -621,20 +619,48 @@ if (yearElement) yearElement.textContent = new Date().getFullYear();
       setActive(current.id);
     }
 
+    function finishNavigation() {
+      if (!navigating) return;
+
+      navigating = false;
+      clearTimeout(navigationTimer);
+      syncActiveSection();
+      moveLuna();
+    }
+
     links.forEach(link => {
-      link.addEventListener("click", () => {
-        setActive(link.getAttribute("href").slice(1));
+      link.addEventListener("click", event => {
+        event.preventDefault();
+
+        const id = link.getAttribute("href").slice(1);
+        const target = document.getElementById(id);
+        if (!target) return;
+
+        navigating = true;
+        clearTimeout(navigationTimer);
+
+        setActive(id);
+
+        target.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+
+        // Fallback jika browser tidak mengirim scrollend.
+        navigationTimer = setTimeout(finishNavigation, 1600);
       });
     });
 
     window.addEventListener("scroll", () => {
-      if (scrollFrame) return;
+      if (navigating || scrollFrame) return;
 
       scrollFrame = requestAnimationFrame(() => {
         syncActiveSection();
         scrollFrame = 0;
       });
     }, { passive: true });
+
+    window.addEventListener("scrollend", finishNavigation);
 
     window.addEventListener("resize", () => {
       syncActiveSection();
@@ -650,7 +676,7 @@ if (yearElement) yearElement.textContent = new Date().getFullYear();
     syncActiveSection();
     moveLuna();
 
-    console.info("Luna smooth navigation aktif.");
+    console.info("Luna click smooth navigation aktif.");
   }
 
   if (document.readyState === "loading") {
