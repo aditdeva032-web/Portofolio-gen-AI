@@ -3089,3 +3089,53 @@ html {
   }
 }
 /* ===== END DEVA MUSIC PLAYLIST ===== */
+
+/* ===== PLAYLIST: UKURAN LEBIH PROPORSIONAL ===== */
+.music-section {
+  width: min( calc(100% - 40px), 780px );
+  margin: 48px auto 60px;
+  padding: clamp(20px, 3vw, 30px);
+  border-radius: 24px;
+}
+
+.music-container {
+  max-width: 100%;
+}
+
+.music-section h2 {
+  font-size: clamp(34px, 4vw, 46px);
+  margin-bottom: 16px;
+}
+
+.music-eyebrow {
+  margin-bottom: 16px;
+}
+
+.music-description {
+  max-width: 540px;
+  font-size: 15px;
+  margin-bottom: 24px;
+}
+
+.music-player,
+.music-player iframe {
+  width: 100%;
+  min-height: 352px;
+}
+
+@media (max-width: 600px) {
+  .music-section {
+    width: calc(100% - 28px);
+    margin: 40px auto 50px;
+    padding: 20px 15px;
+  }
+
+  .music-section h2 {
+    font-size: 36px;
+  }
+
+  .music-player iframe {
+    min-height: 420px;
+  }
+}
+/* ===== END PLAYLIST SIZE FIX ===== */
