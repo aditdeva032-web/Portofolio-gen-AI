@@ -519,92 +519,90 @@ if (yearElement) yearElement.textContent = new Date().getFullYear();
 
 
 /* =====================================
-   DEVA LUNA NAVIGATION - INDEPENDENT
+   DEVA LUNA NAVIGATION - STABLE MOTION
 ===================================== */
 (() => {
   function startLunaNavigation() {
     const nav = document.getElementById("navLinks");
     const menuBtn = document.getElementById("menuBtn");
-
-    if (!nav || !menuBtn) {
-      console.error("Elemen navigasi tidak ditemukan.");
-      return;
-    }
+    if (!nav || !menuBtn) return;
 
     const links = [...nav.querySelectorAll('a[href^="#"]')];
-    const sections = links
-      .map(link => document.querySelector(link.getAttribute("href")))
-      .filter(Boolean);
+    const sections = links.map(link =>
+      document.querySelector(link.getAttribute("href"))
+    ).filter(Boolean);
 
-    if (!links.length || !sections.length) {
-      console.error("Link atau section navigasi tidak ditemukan.");
-      return;
-    }
+    if (!links.length || !sections.length) return;
 
     document.getElementById("luna-nav-character")?.remove();
 
     const luna = document.createElement("div");
     luna.id = "luna-nav-character";
     luna.setAttribute("aria-hidden", "true");
-
     luna.innerHTML = `
       <div class="luna-nav-face">
-        <div class="luna-nav-eyes">
-          <span></span><span></span>
-        </div>
+        <div class="luna-nav-eyes"><span></span><span></span></div>
         <div class="luna-nav-mouth"></div>
       </div>
-      <div class="luna-nav-arms">
-        <span></span><span></span>
-      </div>
+      <div class="luna-nav-arms"><span></span><span></span></div>
     `;
-
     document.body.appendChild(luna);
 
-    let activeLink = links[0];
-    let frame = 0;
+    let activeLink = null;
+    let scrollFrame = 0;
 
     function moveLuna() {
-      const activeVisible = activeLink &&
-        activeLink.getBoundingClientRect().width > 0;
-
-      const target = activeVisible ? activeLink : menuBtn;
+      const activeRect = activeLink?.getBoundingClientRect();
+      const target = activeRect?.width > 0 ? activeLink : menuBtn;
       const rect = target.getBoundingClientRect();
 
-      luna.style.left =
-        (rect.left + rect.width / 2 - 29) + "px";
-
-      luna.style.top =
-        Math.max(2, rect.top - 27) + "px";
-
+      luna.style.left = (rect.left + rect.width / 2 - 29) + "px";
+      luna.style.top = Math.max(2, rect.top - 27) + "px";
       luna.style.visibility = "visible";
     }
 
     function setActive(id) {
-      const link = links.find(
-        item => item.getAttribute("href") === "#" + id
+      const nextLink = links.find(
+        link => link.getAttribute("href") === "#" + id
       );
+      if (!nextLink) return;
 
-      if (!link) return;
+      // Jika masih di bubble yang sama, jangan lompat lagi.
+      if (activeLink === nextLink) {
+        moveLuna();
+        return;
+      }
 
-      activeLink = link;
+      activeLink = nextLink;
 
-      links.forEach(item => {
-        const selected = item === link;
-        item.classList.toggle("is-active", selected);
-
-        if (selected) {
-          item.setAttribute("aria-current", "location");
-        } else {
-          item.removeAttribute("aria-current");
-        }
+      links.forEach(link => {
+        const selected = link === activeLink;
+        link.classList.toggle("is-active", selected);
+        if (selected) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
       });
 
       moveLuna();
 
+      // Satu animasi hanya untuk perpindahan tujuan baru.
       luna.classList.remove("luna-nav-pop");
       void luna.offsetWidth;
       luna.classList.add("luna-nav-pop");
+    }
+
+    function syncActiveSection() {
+      const activationLine = window.innerHeight * 0.38;
+      let current = sections[0];
+
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= activationLine) {
+          current = section;
+        } else {
+          break;
+        }
+      }
+
+      setActive(current.id);
     }
 
     links.forEach(link => {
@@ -614,31 +612,19 @@ if (yearElement) yearElement.textContent = new Date().getFullYear();
       });
     });
 
-    const observer = new IntersectionObserver(entries => {
-      const visible = entries
-        .filter(entry => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-      if (visible.length) {
-        setActive(visible[0].target.id);
-      }
-    }, {
-      rootMargin: "-18% 0px -58% 0px",
-      threshold: [0, 0.1, 0.25, 0.5]
-    });
-
-    sections.forEach(section => observer.observe(section));
-
     window.addEventListener("scroll", () => {
-      if (frame) return;
-
-      frame = requestAnimationFrame(() => {
+      if (scrollFrame) return;
+      scrollFrame = requestAnimationFrame(() => {
+        syncActiveSection();
         moveLuna();
-        frame = 0;
+        scrollFrame = 0;
       });
     }, { passive: true });
 
-    window.addEventListener("resize", moveLuna);
+    window.addEventListener("resize", () => {
+      syncActiveSection();
+      moveLuna();
+    });
 
     const menuObserver = new MutationObserver(moveLuna);
     menuObserver.observe(nav, {
@@ -646,16 +632,9 @@ if (yearElement) yearElement.textContent = new Date().getFullYear();
       attributeFilter: ["class"]
     });
 
-    const initial = sections.find(section => {
-      const rect = section.getBoundingClientRect();
-      return rect.top <= innerHeight * 0.45 &&
-             rect.bottom > innerHeight * 0.2;
-    });
-
-    setActive(initial?.id || "home");
+    syncActiveSection();
     moveLuna();
-
-    console.info("Luna navigasi independen berhasil dibuat.");
+    console.info("Luna stable navigation aktif.");
   }
 
   if (document.readyState === "loading") {

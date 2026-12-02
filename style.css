@@ -2916,3 +2916,48 @@ html {
   }
 }
 /* ===== END LUNA NAVIGATION FACE ===== */
+
+/* ===== STABLE NAVIGATION SPACING ===== */
+.main-navigation .nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.main-navigation .nav-links li {
+  margin: 0;
+  padding: 0;
+}
+
+.main-navigation .nav-links a {
+  min-height: 40px;
+  padding: 9px 15px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+#luna-nav-character {
+  transition: left .32s cubic-bezier(.2,.8,.2,1),
+              top .32s cubic-bezier(.2,.8,.2,1);
+}
+
+#luna-nav-character.luna-nav-pop {
+  animation: luna-solid-jump .48s cubic-bezier(.2,.8,.25,1);
+}
+
+@keyframes luna-solid-jump {
+  0%   { transform: translateY(0) scale(1); }
+  35%  { transform: translateY(-13px) scale(1.05); }
+  70%  { transform: translateY(2px) scale(.97); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 768px) {
+  .main-navigation .nav-links {
+    gap: 12px;
+    justify-content: center;
+  }
+}
+/* ===== END STABLE NAVIGATION SPACING ===== */
