@@ -2597,88 +2597,322 @@ img.deva-image-loading {
 
 /* ===== END DEVA INTERACTION ENHANCEMENTS ===== */
 
-/* ===== DEVA BUBBLE TOP TAB BAR ===== */
 
-header nav .nav-links {
-  gap: 9px;
-  align-items: center;
+
+
+
+
+
+
+
+
+
+/* =====================================
+   DEVA NAVIGATION REBUILD
+===================================== */
+
+header {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 1000;
 }
 
-header nav .nav-links li {
+body {
+  padding-top: 72px;
+}
+
+html {
+  scroll-padding-top: 100px;
+}
+
+.main-navigation {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.main-navigation .nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
   list-style: none;
 }
 
-header nav .nav-links li a {
+.main-navigation .nav-links li {
+  list-style: none;
+}
+
+.main-navigation .nav-links a {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 10px 17px;
-  min-height: 40px;
+  min-height: 39px;
+  padding: 9px 16px;
+  border: 1px solid rgba(140,233,223,.22);
   border-radius: 999px;
-  border: 1px solid rgba(140, 233, 223, 0.17);
-  background: rgba(140, 233, 223, 0.045);
-  color: rgba(235, 250, 250, 0.78);
+  background: rgba(140,233,223,.055);
+  color: rgba(235,250,250,.82);
   text-decoration: none;
   white-space: nowrap;
-  transition:
-    background .28s ease,
-    border-color .28s ease,
-    color .28s ease,
-    transform .28s ease,
-    box-shadow .28s ease;
+  font-size: 13px;
+  transition: .25s ease;
 }
 
-/* Hover gelembung */
-header nav .nav-links li a:hover {
-  color: #8ce9df;
-  background: rgba(140, 233, 223, 0.12);
-  border-color: rgba(140, 233, 223, 0.55);
-  box-shadow: 0 5px 18px rgba(140, 233, 223, 0.10);
+.main-navigation .nav-links a:hover {
+  border-color: #8ce9df;
+  background: rgba(140,233,223,.13);
   transform: translateY(-2px);
 }
 
-/* Menu aktif */
-header nav .nav-links li a.is-active,
-header nav .nav-links li a[aria-current="page"],
-header nav .nav-links li a[aria-current="location"] {
+.main-navigation .nav-links a.is-active {
   color: #071414;
   background: #8ce9df;
   border-color: #8ce9df;
-  box-shadow: 0 4px 18px rgba(140, 233, 223, 0.20);
+  box-shadow: 0 4px 16px rgba(140,233,223,.18);
   font-weight: 700;
 }
 
-/* Efek sentuhan */
-header nav .nav-links li a:active {
-  transform: scale(.93);
+.main-navigation .menu-btn {
+  display: none;
 }
 
-/* Fokus keyboard */
-header nav .nav-links li a:focus-visible {
-  outline: 2px solid #8ce9df;
-  outline-offset: 4px;
+/* Luna memakai wajah asli widget asisten */
+#luna-nav-character {
+  position: fixed;
+  z-index: 10001;
+  width: 58px;
+  height: 48px;
+  pointer-events: none;
+  visibility: hidden;
+  overflow: visible;
+  transition: left .25s ease, top .25s ease;
 }
 
-/* Mobile */
+#luna-nav-character .luna-nav-face {
+  position: absolute;
+  left: 16px;
+  top: 0;
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 25%, #fff, #b7f3ff 48%, #657dff);
+  border: 1px solid white;
+  box-shadow: 0 2px 9px rgba(80,190,255,.55);
+}
+
+#luna-nav-character .luna-eyes {
+  display: flex;
+  gap: 6px;
+  margin-top: -3px;
+}
+
+#luna-nav-character .luna-eye {
+  width: 4px;
+  height: 6px;
+}
+
+#luna-nav-character .luna-mouth {
+  top: 16px;
+}
+
+#luna-nav-character .luna-nav-arms {
+  position: absolute;
+  top: 21px;
+  left: 0;
+  width: 58px;
+  height: 24px;
+}
+
+#luna-nav-character .luna-nav-arms span {
+  position: absolute;
+  top: 0;
+  width: 20px;
+  height: 19px;
+  border: 4px solid #a8eee2;
+  border-top: 0;
+  border-radius: 0 0 14px 14px;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,.35));
+}
+
+#luna-nav-character .luna-nav-arms span:first-child {
+  left: 0;
+  transform: rotate(12deg);
+}
+
+#luna-nav-character .luna-nav-arms span:last-child {
+  right: 0;
+  transform: rotate(-12deg);
+}
+
+#luna-nav-character.luna-nav-pop {
+  animation: luna-nav-arrive .4s ease-out;
+}
+
+@keyframes luna-nav-arrive {
+  0% { opacity: .3; transform: translateY(7px) scale(.75); }
+  70% { opacity: 1; transform: translateY(-2px) scale(1.1); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Navigasi HP */
 @media (max-width: 768px) {
-  header nav .nav-links {
-    gap: 10px;
+  .main-navigation {
+    position: relative;
+    min-height: 64px;
+    flex-wrap: wrap;
   }
 
-  header nav .nav-links li a {
-    padding: 9px 15px;
-    min-height: 38px;
-    font-size: 13px;
+  .main-navigation .menu-btn {
+    display: block;
+    cursor: pointer;
+    border: 1px solid rgba(140,233,223,.3);
+    border-radius: 12px;
+    padding: 8px 12px;
+    color: #8ce9df;
+    background: rgba(140,233,223,.08);
+  }
+
+  .main-navigation .nav-links {
+    display: none;
+    width: 100%;
+    justify-content: center;
+    padding: 12px 4px 16px;
+    gap: 9px;
+  }
+
+  .main-navigation .nav-links.open {
+    display: flex;
+  }
+
+  .main-navigation .nav-links a {
+    min-height: 36px;
+    padding: 8px 12px;
+    font-size: 12px;
   }
 }
 
-/* Kurangi gerakan jika diminta perangkat */
 @media (prefers-reduced-motion: reduce) {
-  header nav .nav-links li a {
+  #luna-nav-character,
+  .main-navigation .nav-links a {
+    transition: none;
+  }
+
+  #luna-nav-character.luna-nav-pop {
+    animation: none;
+  }
+}
+
+/* ===== END DEVA NAVIGATION REBUILD ===== */
+
+/* ===== LUNA NAVIGATION INDEPENDENT FACE ===== */
+#luna-nav-character {
+  position: fixed;
+  z-index: 10001;
+  width: 58px;
+  height: 60px;
+  pointer-events: none;
+  visibility: hidden;
+  overflow: visible;
+  transition: left .28s ease, top .28s ease;
+}
+
+#luna-nav-character .luna-nav-face {
+  position: absolute;
+  left: 15px;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 35% 25%, #fff, #b7f3ff 48%, #657dff);
+  border: 1px solid white;
+  box-shadow: 0 2px 9px rgba(80,190,255,.45);
+  z-index: 2;
+}
+
+#luna-nav-character .luna-nav-eyes {
+  display: flex;
+  gap: 7px;
+  margin-top: -4px;
+}
+
+#luna-nav-character .luna-nav-eyes span {
+  width: 5px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10234d;
+  box-shadow: inset 1px 1px 1px white;
+}
+
+#luna-nav-character .luna-nav-mouth {
+  position: absolute;
+  left: 50%;
+  top: 18px;
+  width: 7px;
+  height: 4px;
+  transform: translateX(-50%);
+  border-bottom: 1.5px solid #172554;
+  border-radius: 50%;
+}
+
+#luna-nav-character .luna-nav-arms {
+  position: absolute;
+  left: 0;
+  top: 26px;
+  width: 58px;
+  height: 28px;
+}
+
+#luna-nav-character .luna-nav-arms span {
+  position: absolute;
+  top: 0;
+  width: 23px;
+  height: 25px;
+  border: 4px solid #8ce9df;
+  border-top: 0;
+  border-radius: 0 0 15px 15px;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,.3));
+}
+
+#luna-nav-character .luna-nav-arms span:first-child {
+  left: 0;
+  transform: rotate(12deg);
+}
+
+#luna-nav-character .luna-nav-arms span:last-child {
+  right: 0;
+  transform: rotate(-12deg);
+}
+
+#luna-nav-character.luna-nav-pop {
+  animation: luna-nav-arrive .4s ease-out;
+}
+
+@keyframes luna-nav-arrive {
+  0% { opacity: .3; transform: translateY(7px) scale(.75); }
+  70% { opacity: 1; transform: translateY(-2px) scale(1.1); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #luna-nav-character,
+  #luna-nav-character.luna-nav-pop {
+    animation: none;
     transition: none;
   }
 }
-
-/* ===== END DEVA BUBBLE TOP TAB BAR ===== */
-
+/* ===== END LUNA NAVIGATION FACE ===== */

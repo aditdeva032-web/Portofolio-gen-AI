@@ -1,0 +1,460 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b16">
+  <meta name="description" content="Portofolio pribadi DEVA ARDITIA SUWITKA.">
+  <title>DEVA ARDITIA SUWITKA — Creative Developer</title>
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="it-holograms" aria-hidden="true">
+  <div class="it-holo monitor">
+    <svg viewBox="0 0 120 90" fill="none">
+      <rect class="screen" x="5" y="4" width="110" height="65" rx="5"/>
+      <path d="M45 70v8m30-8v8M35 80h50" stroke="currentColor" stroke-width="2"/>
+      <path class="code-line" d="M14 17h26M14 25h42M14 33h18M14 41h35M14 49h22"/>
+      <path d="M65 18l-7 8 7 8m10-16 7 8-7 8m13-16-7 16" stroke="#ff526f" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div class="it-holo phone">
+    <svg viewBox="0 0 60 100" fill="none">
+      <rect class="phone-screen" x="5" y="2" width="50" height="96" rx="8"/>
+      <rect x="22" y="7" width="16" height="2" rx="1" fill="currentColor"/>
+      <circle cx="30" cy="91" r="3" stroke="currentColor"/>
+      <rect x="11" y="16" width="38" height="65" rx="3" fill="#ff1744" fill-opacity=".05"/>
+      <circle class="app-dot" cx="20" cy="27" r="5"/>
+      <path d="M29 25h14M29 29h10M15 42h30M15 48h24M15 58h30M15 64h20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <rect x="15" y="71" width="10" height="6" rx="2" fill="#ff526f" fill-opacity=".5"/>
+      <rect x="28" y="71" width="10" height="6" rx="2" fill="#ff526f" fill-opacity=".3"/>
+    </svg>
+  </div>
+  <div class="it-holo cloud">
+    <svg viewBox="0 0 100 70" fill="none">
+      <path class="cloud-shape" d="M24 55h52a16 16 0 0 0 0-32 25 25 0 0 0-47-4A18 18 0 0 0 24 55Z"/>
+      <path d="M50 28v25m-9-9 9 9 9-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <div class="it-holo gear">
+    <svg viewBox="0 0 50 50" fill="none"><path class="gear-shape" d="M50 5
+  L57 5 L59 13 L65 16 L72 12 L78 18 L74 25
+  L77 32 L85 34 L85 42 L77 44 L74 51
+  L78 58 L72 64 L65 60 L59 63 L57 71
+  L49 71 L47 63 L41 60 L34 64 L28 58
+  L32 51 L29 44 L21 42 L21 34 L29 32
+  L32 25 L28 18 L34 12 L41 16 L47 13 Z"/>
+<circle class="gear-shape" cx="53" cy="38" r="13"/></svg>
+  </div>
+</div>
+
+
+<div id="galaxy-ornaments" aria-hidden="true">
+  <div class="galaxy-nebula n1"></div>
+  <div class="galaxy-nebula n2"></div>
+  <div class="galaxy-nebula n3"></div>
+  <div class="galaxy-planet p1"></div>
+  <div class="galaxy-planet p2"></div>
+  <div class="galaxy-orbit"></div>
+  <div class="galaxy-comet c1"></div>
+  <div class="galaxy-comet c2"></div>
+</div>
+
+
+<canvas id="hacker-rain" aria-hidden="true"></canvas>
+
+<aside class="cyber-hud" aria-hidden="true">
+  <div class="hud-title"><span>SYSTEM STATUS</span><span>● LIVE</span></div>
+  <div class="hud-line"><span>CORE</span><span class="hud-value">ONLINE</span></div>
+  <div class="hud-bar"><span></span></div>
+  <div class="hud-line"><span>NETWORK</span><span class="hud-value">SECURE</span></div>
+  <div class="hud-line"><span>SECTOR</span><span class="hud-value">DEVA-01</span></div>
+  <div class="hud-line"><span>MODE</span><span class="hud-value">CREATIVE</span></div>
+  <div class="hud-line"><span>STATUS</span><span class="hud-value">LEARNING</span></div>
+</aside>
+
+
+<div id="cosmic-loader" aria-label="Memuat portofolio">
+  <div class="loader-content">
+    <div class="loader-orbit">
+      <div class="loader-planet"></div>
+      <div class="loader-core"></div>
+    </div>
+    <div class="loader-title">DEVA AS.</div>
+    <div class="loader-subtitle">EXPLORING THE UNIVERSE</div>
+    <div class="loader-track"><div class="loader-progress"></div></div>
+  </div>
+</div>
+<canvas id="cosmic-stars" aria-hidden="true"></canvas>
+<div class="space-decoration space-planet" aria-hidden="true"></div>
+<div class="space-decoration space-moon" aria-hidden="true"></div>
+<div class="cosmic-grid" aria-hidden="true"></div>
+
+  <div class="background" aria-hidden="true">
+    <div class="orb"></div>
+    <div class="orb two"></div>
+  </div>
+
+  <header>
+    <nav class="container">
+      <a class="logo" href="#home">
+  <img src="logo.png" alt="Logo DEVA" class="nav-logo">
+  <span class="logo-text">DEVA<span>.</span></span>
+</a>
+
+      <button class="menu-btn" id="menuBtn"
+        aria-label="Buka navigasi" aria-expanded="false">☰</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Beranda</a></li>
+        <li><a href="#about">Tentang</a></li>
+        <li><a href="#skills">Keahlian</a></li>
+        <li><a href="#projects">Proyek</a></li>
+        <li><a href="#portfolio">Portofolio</a></li>
+        <li><a href="#contact">Kontak</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="container hero" id="home">
+      <div class="reveal">
+        <div class="eyebrow">Creative Developer</div>
+        <h1>Halo, saya<br><span class="gradient">DEVA ARDITIA SUWITKA.</span></h1>
+        
+<p class="deva-about-animated">
+  <span class="deva-animated-line" style="--line-delay:0s">Saya masih belajar, pemula maklum masih jelek,</span>
+  <span class="deva-animated-line" style="--line-delay:.25s">saya juga masih belajar jadi maklum.</span>
+  <span class="deva-animated-line" style="--line-delay:.5s">Udah ngga bantu, ngga ngasih saran bisanya komentar,</span>
+  <span class="deva-animated-line" style="--line-delay:.75s">jangan normalisasikan jadi SDM rendah kawan.</span>
+</p>
+
+        <div class="actions">
+          <a class="btn primary" href="#projects">Lihat Proyek</a>
+          <a class="btn" href="#contact">Hubungi Saya</a>
+        </div>
+
+<!-- DEVA-LUNA-ASSISTANT -->
+
+
+<div id="luna-welcome" role="region" aria-label="Sapaan Luna">
+  <div class="luna-avatar" aria-hidden="true">🌙</div>
+  <div class="luna-copy">
+    <strong>Luna ✨</strong>
+    <span id="luna-status">Asisten pribadi Deva</span>
+  </div>
+  <div class="luna-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <button id="luna-speak" type="button">▶ Sapa</button>
+</div>
+
+<audio id="luna-audio" src="luna-voice.mp3" preload="auto"></audio>
+
+
+<!-- /DEVA-LUNA-ASSISTANT -->
+      </div>
+
+      <div class="profile-stage reveal">
+        <div class="profile-frame deva-swipe-frame" id="deva-swipe-frame">
+          <img class="deva-photo deva-photo-main" src="deva.jpg" alt="Foto profil DEVA ARDITIA SUWITKA">
+          <img class="deva-photo deva-photo-robot" src="robot-deva.png" alt="Foto robot Deva">
+          <span class="deva-swipe-hint">SWIPE ↔</span>
+        </div>
+      </div>
+    </section>
+
+    
+<div class="container">
+  <div class="cyber-stats reveal">
+    <div class="cyber-stat"><strong>01</strong><span>CREATIVE MIND</span></div>
+    <div class="cyber-stat"><strong>24/7</strong><span>LEARNING MODE</span></div>
+    <div class="cyber-stat"><strong>∞</strong><span>IDEAS IN ORBIT</span></div>
+  </div>
+
+  <div class="cyber-terminal reveal">
+    <div class="terminal-head">
+      <span class="terminal-dot"></span>
+      <span class="terminal-dot" style="background:#ffbd44"></span>
+      <span class="terminal-dot" style="background:#50fa7b"></span>
+      <span style="margin-left:8px">deva-portofolio:~</span>
+    </div>
+    <div class="terminal-body">
+      <div><span class="terminal-prompt">deva-portofolio:~</span> whoami</div>
+      <div class="terminal-output">DEVA ARDITIA SUWITKA — CREATIVE DEVELOPER</div>
+      <div><span class="terminal-prompt">deva-portofolio:~</span> cat mission.txt</div>
+      <div class="terminal-output">Belajar, bereksperimen, dan menciptakan sesuatu yang berarti.</div>
+      <div><span class="terminal-prompt">deva-portofolio:~</span> <span id="terminal-typing"></span><span class="terminal-cursor"></span></div>
+    </div>
+  </div>
+
+  <div class="cyber-divider">TRANSMISSION // END OF LOG</div>
+</div>
+
+<div class="cyber-ticker" aria-hidden="true">
+  <span>
+    [ SYSTEM ONLINE ] &nbsp; // &nbsp; KEEP BUILDING &nbsp; // &nbsp;
+    LEARN • CREATE • REPEAT &nbsp; // &nbsp; DEVA AS. &nbsp; // &nbsp;
+    WELCOME TO THE CRIMSON GALAXY &nbsp; // &nbsp;
+  </span>
+</div>
+
+<section class="container" id="about">
+      <div class="section-head reveal">
+        <div class="eyebrow">Tentang Saya</div>
+        <h2 class="section-title">Dum Spiro, Spero.</h2>
+        <p class="section-desc">
+          Saya berharap ilmu yang saya punya dan miliki dapat berguna dan bermanfaat bagi diri saya sendiri maupun orang lain, hidup itu singkat makanya saya ingin terus diingat.
+        </p>
+      </div>
+    </section>
+
+    <section class="container" id="skills">
+  <div class="section-head reveal">
+    <div class="eyebrow">Kemampuan</div>
+    <h2 class="section-title">Teknologi yang saya gunakan</h2>
+  </div>
+
+  <div class="tech-logo-grid">
+    <button type="button" class="tech-logo-card reveal" data-tech="HTML" aria-label="Pelajari HTML"><img src="https://skillicons.dev/icons?i=html" alt=""><span>HTML</span></button>
+    <button type="button" class="tech-logo-card reveal" data-tech="CSS" aria-label="Pelajari CSS"><img src="https://skillicons.dev/icons?i=css" alt=""><span>CSS</span></button>
+    <button type="button" class="tech-logo-card reveal" data-tech="JavaScript" aria-label="Pelajari JavaScript"><img src="https://skillicons.dev/icons?i=js" alt=""><span>JavaScript</span></button>
+    <button type="button" class="tech-logo-card reveal" data-tech="Tailwind CSS" aria-label="Pelajari Tailwind CSS"><img src="https://skillicons.dev/icons?i=tailwind" alt=""><span>Tailwind CSS</span></button>
+    <button type="button" class="tech-logo-card reveal" data-tech="React" aria-label="Pelajari React"><img src="https://skillicons.dev/icons?i=react" alt=""><span>React</span></button>
+    <button type="button" class="tech-logo-card reveal" data-tech="Vite" aria-label="Pelajari Vite"><img src="https://skillicons.dev/icons?i=vite" alt=""><span>Vite</span></button>
+    <button type="button" class="tech-logo-card reveal" data-tech="Node.js" aria-label="Pelajari Node.js"><img src="https://skillicons.dev/icons?i=nodejs" alt=""><span>Node.js</span></button>
+    <button type="button" class="tech-logo-card reveal" data-tech="Bootstrap" aria-label="Pelajari Bootstrap"><img src="https://skillicons.dev/icons?i=bootstrap" alt=""><span>Bootstrap</span></button>
+    <button type="button" class="tech-logo-card reveal" data-tech="Firebase" aria-label="Pelajari Firebase"><img src="https://skillicons.dev/icons?i=firebase" alt=""><span>Firebase</span></button>
+    <button type="button" class="tech-logo-card reveal" data-tech="Material UI" aria-label="Pelajari Material UI"><img src="https://skillicons.dev/icons?i=materialui" alt=""><span>Material UI</span></button>
+    <button type="button" class="tech-logo-card reveal" data-tech="Vercel" aria-label="Pelajari Vercel"><img src="https://skillicons.dev/icons?i=vercel" alt=""><span>Vercel</span></button>
+    <button type="button" class="tech-logo-card reveal" data-tech="Git" aria-label="Pelajari Git"><img src="https://skillicons.dev/icons?i=git" alt=""><span>Git</span></button>
+    <button type="button" class="tech-logo-card reveal" data-tech="GitHub" aria-label="Pelajari GitHub"><img src="https://skillicons.dev/icons?i=github" alt=""><span>GitHub</span></button>
+    <button type="button" class="tech-logo-card reveal" data-tech="Python" aria-label="Pelajari Python"><img src="https://skillicons.dev/icons?i=python" alt=""><span>Python</span></button>
+  
+    <button type="button" class="tech-logo-card reveal" data-tech="Termux" aria-label="Pelajari Termux">
+      <img src="termux-logo.svg" alt="Logo Termux">
+      <span>Termux</span>
+    </button>
+</div>
+</section>
+
+    <section class="container" id="projects">
+  <div class="section-heading reveal">
+    <div class="eyebrow">PROYEK</div>
+    <h2 class="section-title">Karya &amp; Inovasi Saya</h2>
+    <p class="section-subtitle">Aplikasi dan website yang saya bangun dengan Ide, Kreativitas, dan Teknologi</p>
+  </div>
+
+  <div class="grid projects-grid">
+    <article class="project-card reveal cleanlink-project-card" tabindex="0" role="link" aria-label="Lihat penjelasan DAS CleanLink" data-project-link="das-cleanlink.html">
+  <div class="project-visual cleanlink-preview">
+    <img src="GambarCleanLink.jpg" alt="DAS CleanLink">
+  </div>
+  <div class="project-content">
+    <h3>DAS CleanLink</h3>
+    <p>Aplikasi Android yang saya kembangkan untuk memberantas iklan.</p>
+    
+  </div>
+</article>
+  </div>
+</section>
+
+<section class="container" id="portfolio">
+      <div class="section-head reveal">
+        <div class="eyebrow">Portofolio</div>
+        <h2 class="section-title">Kumpulan dokumen</h2>
+        <p class="section-desc">
+          Kumpulan sertifikat yang saya punya walau beberapa tidak berkaitan dengan bidang IT.
+        </p>
+      </div>
+
+      <div class="grid portfolio-grid">
+        <article class="card reveal portfolio-card">
+          <a class="portfolio-card-link" href="detail-sertifikat-komputer.html">
+            <div class="portfolio-image">
+              <img src="20261103_003722.jpg" alt="Sertifikat Komputer">
+            </div>
+            <div class="portfolio-info">
+              <h3>Sertifikat Komputer</h3>
+              <p>Sertifikat pembelajaran komputer.</p>
+            </div>
+          </a>
+        </article>
+
+        <article class="card reveal portfolio-card">
+          <a class="portfolio-card-link" href="detail-sertifikat-kompetensi.html">
+            <div class="portfolio-image">
+              <img src="sertifikat-kompetensi.jpg" alt="Sertifikat Kompetensi">
+            </div>
+            <div class="portfolio-info">
+              <h3>Sertifikat Kompetensi</h3>
+              <p>Dokumen sertifikat kompetensi.</p>
+            </div>
+          </a>
+        </article>
+
+        <article class="card reveal portfolio-card">
+          <a class="portfolio-card-link" href="detail-piagam-pencak-silat.html">
+            <div class="portfolio-image">
+              <img src="piagam-pencak-silat.jpg" alt="Piagam Pencak Silat">
+            </div>
+            <div class="portfolio-info">
+              <h3>Piagam Pencak Silat</h3>
+              <p>Dokumentasi pengalaman dan pencapaian olahraga.</p>
+            </div>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section class="container" id="contact">
+      <div class="card contact-card reveal">
+        <div class="eyebrow">Mari Terhubung</div>
+        <h2 class="section-title">Temukan saya di <span class="gradient">media sosial.</span></h2>
+        <p class="section-desc">
+          Jangan ragu untuk menyapa atau mengikuti akun media sosial saya.
+        </p>
+        <div class="actions" style="justify-content:center">
+          <a class="btn primary" href="https://wa.me/6282175305740"
+             target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a class="btn" href="https://www.tiktok.com/@user.unknown0007?_r=1&_t=ZS-9B2oWKffTmg"
+             target="_blank" rel="noopener noreferrer">TikTok</a>
+          <a class="btn" href="https://www.instagram.com/user.unkown0007?cplk=aWUzcTM3YTd5M2o0"
+             target="_blank" rel="noopener noreferrer">Instagram</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> DEVA ARDITIA SUWITKA · Dibuat dengan kreativitas.
+    </div>
+  </footer>
+
+  
+
+
+
+
+
+
+
+
+
+
+<div id="deva-tech-scene" aria-hidden="true">
+<div class="tech-glow"></div><div class="tech-lines"></div>
+<div class="tech-monitor"><svg viewBox="0 0 240 180" fill="none">
+<rect class="tech-glass" x="8" y="8" width="224" height="137" rx="10"/><rect x="17" y="17" width="206" height="119" rx="5" fill="#172554" fill-opacity=".75"/>
+<path d="M95 145v17m50-17v17M75 164h90" stroke="#93c5fd" stroke-width="5" stroke-linecap="round"/>
+<path class="tech-code-line" d="M35 38h35M35 55h65M35 72h45M35 89h80M35 106h55"/>
+<path d="M130 38l-10 10 10 10m20-20 10 10-10 10m22-20-10 20" stroke="#67e8f9" stroke-width="3" stroke-linecap="round"/><circle cx="120" cy="125" r="3" fill="#67e8f9"/></svg></div>
+<div class="tech-phone"><svg viewBox="0 0 70 130" fill="none">
+<rect class="tech-glass" x="3" y="3" width="64" height="124" rx="12"/><rect x="9" y="13" width="52" height="104" rx="7" fill="#1e3a8a" fill-opacity=".8"/>
+<rect x="25" y="7" width="20" height="3" rx="2" fill="#bae6fd"/><circle cx="35" cy="65" r="22" stroke="#67e8f9" stroke-width="3"/><path class="tech-check" d="M24 65l8 8 15-17"/></svg></div>
+<div class="tech-cloud"><svg viewBox="0 0 100 75" fill="none">
+<path class="tech-glass" d="M20 60h58a17 17 0 0 0 0-34 26 26 0 0 0-49-5A20 20 0 0 0 20 60Z"/><path d="M50 34v25m-9-9 9 9 9-9" stroke="#e0f2fe" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="tech-gear"><svg viewBox="0 0 100 100" fill="none"><path class="tech-gear-shape" d="M43 5 H57 V15
+  L64 18 L72 12 L82 22 L76 30 L79 37
+  H89 V51 H79 L76 58 L82 66 L72 76
+  L64 70 L57 73 V83 H43 V73 L36 70
+  L28 76 L18 66 L24 58 L21 51 H11
+  V37 H21 L24 30 L18 22 L28 12 L36 18
+  L43 15 Z"/>
+<circle class="tech-gear-shape" cx="50" cy="44" r="19"/>
+<circle cx="50" cy="44" r="7" fill="#67e8f9"/></svg></div>
+<div class="tech-code"><svg viewBox="0 0 100 65" fill="none">
+<rect class="tech-glass" x="2" y="2" width="96" height="61" rx="9"/><path d="M36 20 22 32l14 12m28-24 14 12-14 12M57 16 44 48" stroke="#e0f2fe" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+</div>
+
+
+<div class="tech-modal" id="tech-modal" aria-hidden="true">
+  <div class="tech-modal-backdrop" data-tech-close></div>
+  <div class="tech-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="tech-modal-title">
+    <button class="tech-modal-close" type="button" data-tech-close aria-label="Tutup">×</button>
+    <div class="tech-modal-logo" id="tech-modal-logo"></div>
+    <h2 id="tech-modal-title"></h2>
+    <p id="tech-modal-description"></p>
+  </div>
+</div>
+
+
+
+
+
+
+
+  <script src="script.js"></script>
+</body>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</html>
+
+</html>
