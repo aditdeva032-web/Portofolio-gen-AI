@@ -2682,3 +2682,69 @@ header nav .nav-links li a:focus-visible {
 
 /* ===== END DEVA BUBBLE TOP TAB BAR ===== */
 
+
+/* DESKTOP LAYOUT REFINEMENT */
+@media (min-width: 761px) {
+  body {
+    padding-top: 76px;
+  }
+
+  .section-shell {
+    width: min(1240px, calc(100% - 96px));
+  }
+
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    width: 100%;
+    height: 76px;
+    padding-inline: max(48px, calc((100vw - 1240px) / 2));
+    z-index: 100;
+  }
+
+  .hero {
+    min-height: min(760px, calc(100vh - 76px));
+    grid-template-columns: 1.15fr .85fr;
+    gap: 50px;
+  }
+
+  .hero-copy {
+    max-width: 680px;
+  }
+
+  .hero-aside {
+    min-width: 0;
+  }
+
+  .content-section {
+    padding-top: 115px;
+    padding-bottom: 110px;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10%;
+  }
+
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .contact-section {
+    min-height: 560px;
+  }
+}
+
+/* NAVIGASI TETAP DI ATAS */
+.site-header {
+  transform: none !important;
+}
+
+.top-tabs {
+  flex-shrink: 0;
+}
+
+html {
+  scroll-padding-top: 100px;
+}
