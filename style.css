@@ -2961,3 +2961,47 @@ html {
   }
 }
 /* ===== END STABLE NAVIGATION SPACING ===== */
+
+/* ===== LUNA SMOOTH MOVEMENT OVERRIDE ===== */
+#luna-nav-character {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 58px;
+  height: 60px;
+  z-index: 10001;
+  pointer-events: none;
+  visibility: hidden;
+  overflow: visible;
+  will-change: transform;
+  transition: transform .38s cubic-bezier(.22,.75,.25,1);
+}
+
+#luna-nav-character .luna-nav-motion {
+  position: absolute;
+  inset: 0;
+  width: 58px;
+  height: 60px;
+}
+
+#luna-nav-character .luna-nav-motion.luna-nav-pop {
+  animation: luna-smooth-arrive .38s cubic-bezier(.22,.75,.25,1);
+}
+
+@keyframes luna-smooth-arrive {
+  0% { transform: translateY(0) scale(1); }
+  45% { transform: translateY(-7px) scale(1.06); }
+  75% { transform: translateY(1px) scale(.98); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #luna-nav-character {
+    transition: none;
+  }
+
+  #luna-nav-character .luna-nav-motion.luna-nav-pop {
+    animation: none;
+  }
+}
+/* ===== END LUNA SMOOTH MOVEMENT ===== */
